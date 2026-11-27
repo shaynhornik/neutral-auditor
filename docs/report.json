@@ -1,0 +1,674 @@
+{
+ "rows": 234,
+ "control_total": 359077.97,
+ "approval_limit": 5000,
+ "cases": [
+  {
+   "title": "Possible duplicate payment to Northpoint Cloud Hosting",
+   "checks": [
+    "duplicate_payment"
+   ],
+   "reasons": [
+    "$14,850.00 paid twice, 9 days apart, same invoice number INV-20431"
+   ],
+   "txn_ids": [
+    "T00131",
+    "T00146"
+   ],
+   "amount": 14850.0,
+   "context": {
+    "same_invoice_ref": true,
+    "days_apart": 9
+   },
+   "case_id": "C01",
+   "argument_for_follow_up": "**Follow-up is warranted.** Invoice INV-20431 was paid twice by ACH, $14,850.00 each time: July 6 (T00131) and July 15 (T00146). Ruth Calder is listed as approver on both, and each exceeds the $5,000 approval limit. The policy data doesn't say what approval above that limit requires.\n\nNeither looks like the regular monthly charge. Those post on the 5th, range from $13,945.74 to $14,796.76, and include a separate July 5 payment (T00128, INV-27423). INV-20431 also doesn't fit the INV-24xxx to INV-29xxx sequence of those charges. It could be an older or off-cycle bill.\n\nOrdinary explanations include a duplicate later refunded or credited, two installments, or a mistyped reference. The data shows none of these.\n\n**Request:** the INV-20431 original, Northpoint's account statement, both bank ACH confirmations (including recipient accounts), and any credit memo or refund.",
+   "argument_innocent": "**Best innocent explanation:** one of these is an accidental duplicate payment. Northpoint has been on file since 2023 and was paid about monthly from April to September. INV-20431 could be a one-off charge outside regular hosting that was entered for payment twice.\n\n**This is only a possibility.** The matching vendor, amount and invoice number fit a duplicate, but the data doesn't show it was accidental. It shows no credit, reversal or refund. Nothing supports two separate charges or installments.\n\n**Also unexplained:**\n- July's regular payment (INV-27423, $14,796.76) went out July 5, so both $14,850 payments are additional.\n- INV-20431 falls outside the rising INV-24414 to INV-29427 sequence.\n- Ruth Calder, the Controller, approved both. Someone independent should review them, especially as I'm assigned the Controller role.\n\n**Needed:** INV-20431, Northpoint's account statement, both bank confirmations showing recipient accounts (file ends 3021), and any credit memo or refund record.",
+   "judgment": {
+    "verdict": "escalate",
+    "confidence": 0.92,
+    "summary": "The red flag is the same invoice paid more than once: INV-20431 was paid by ACH to Northpoint Cloud Hosting for $14,850.00 on July 6 and again on July 15, in addition to the July 5 regular payment under a different invoice, and the records provided show no refund, credit or installment that explains it.",
+    "document_to_confirm": "Northpoint Cloud Hosting's account statement from July 2026 to date, showing how both $14,850.00 payments against INV-20431 were applied and any credit or refund.",
+    "amount_at_risk": 14850
+   }
+  },
+  {
+   "title": "Ridgeline Consulting Group shares a bank account with an employee",
+   "checks": [
+    "vendor_employee_bank",
+    "new_vendor_large"
+   ],
+   "reasons": [
+    "Vendor bank ending 7781 matches Dana Whitfield (AP clerk); 5 payments totaling $23,070.00; approved by Dana Whitfield",
+    "Vendor created 2026-06-03; 4 payments"
+   ],
+   "txn_ids": [
+    "T00106",
+    "T00124",
+    "T00158",
+    "T00189",
+    "T00217"
+   ],
+   "amount": 23070.0,
+   "context": {
+    "employee": "Dana Whitfield",
+    "employee_role": "AP clerk",
+    "approvers": [
+     "Dana Whitfield"
+    ],
+    "vendor_created": "2026-06-03"
+   },
+   "case_id": "C02",
+   "argument_for_follow_up": "**Follow-up is warranted.** Ridgeline's recorded bank ending (7781) matches that of Dana Whitfield, the AP clerk. Dana is also the listed approver on all five flagged ACH payments, totaling $23,070 from June 12 to September 11. The vendor was created June 3, nine days before the first payment, and the data shows no other transactions with it. Each payment is between $4,380 and $4,860, below the $5,000 limit. Invoice numbers run out of date order (812, 342, 421, 154, 468), though some vendors don't number sequentially.\n\nA last-four match doesn't prove it's the same account, and the data doesn't show who created the vendor.\n\n**Obtain:**\n- full bank details and account ownership proof\n- vendor setup form and change log\n- W-9 and business registration\n- invoices, contract and proof of services from the requester\n- Dana's approval authority and any conflict disclosure\n\nSomeone independent of Dana, such as the Controller, should collect these.\n\n*Note: the flag says \"4 payments\" in one place, but five are listed.*",
+   "argument_innocent": "**No innocent explanation is established by these facts.**\n\n**Best case:** Ridgeline is a new consulting vendor, created June 3. Its five varying payments, 20\u201325 days apart and totaling $23,070, could reflect periodic work. All have invoice references. Each is below the $5,000 limit. A matching last four digits doesn't prove it's the same account.\n\n**Unexplained:** The flag reports that the vendor's account matches AP clerk Dana Whitfield's, and Dana approved all five payments. Even a legitimate Dana-owned business wouldn't explain the self-approval. References run out of order (812, 342, 421, 154, 468), though vendors may not number sequentially. One flag says four payments; five are listed.\n\n**Needed:**\n- Full routing and account numbers, with bank ownership verification\n- Vendor setup records, W-9 and ownership details\n- Contract, invoices and proof of work from someone independent of Dana\n- Any disclosed conflict and independent authorization",
+   "judgment": {
+    "verdict": "escalate",
+    "confidence": 0.93,
+    "summary": "This is a payee tied to an employee with self-approval: the vendor's bank ending (7781) is reported to match AP clerk Dana Whitfield's, and she approved all five payments to it, totaling $23,070, although the last four digits alone don't prove it is the same account, and the code's note of four payments doesn't match the five listed.",
+    "document_to_confirm": "Bank account ownership verification showing the full routing and account number and the account holder for Ridgeline's payee account, compared with Dana Whitfield's account on file and obtained by someone independent of Dana, such as the Controller.",
+    "amount_at_risk": 23070
+   }
+  },
+  {
+   "title": "Bills to Apex Office Interiors may be split under the $5,000 approval limit",
+   "checks": [
+    "split_under_limit",
+    "new_vendor_large"
+   ],
+   "reasons": [
+    "3 bills in 3 day(s), each under $5,000, together $14,825.00",
+    "Vendor created 2026-05-02; 3 payments"
+   ],
+   "txn_ids": [
+    "T00047",
+    "T00051",
+    "T00055"
+   ],
+   "amount": 14825.0,
+   "context": {
+    "approval_limit": 5000,
+    "approvers": [
+     "Dana Whitfield"
+    ],
+    "vendor_created": "2026-05-02"
+   },
+   "case_id": "C03",
+   "argument_for_follow_up": "**Follow-up is warranted.** Apex, set up May 2 (a Saturday), received three ACH payments on May 6\u20138: $4,950, $4,975 and $4,900. Each is $25\u2013$100 below the $5,000 limit, and together they total $14,825. Invoices AOI-1101 to 1103 are consecutive. The data shows Dana Whitfield, an AP clerk, as approver on all three, and no other Apex payments are listed. This pattern is consistent with one purchase split to stay under the limit, but doesn't establish that.\n\n**Ordinary explanation:** an office furnishing order billed in stages or by delivery.\n\n**Unexplained:** whether these were separate purchases, who authorized them and who set up Apex.\n\n**Request:**\n- Invoices, quote and purchase orders\n- Delivery receipts and proof the furniture is on site\n- Vendor setup log, W-9 and independent verification of the account ending 6145\n- Dana's approval authority and any higher-level approval of the total",
+   "argument_innocent": "**Best innocent case:** The company set up Apex on May 2 to buy furniture. One office furnishing job was then billed in three parts, perhaps by delivery or installation stage. That could explain the new vendor, the Furniture category, consecutive invoices AOI-1101 to 1103, differing amounts, traceable ACH payments and no other Apex transactions.\n\n**How far it goes:** This is possible but unproven. Nothing shows staged deliveries, a quote or receipt of goods. Each bill is $25\u2013$100 under the $5,000 limit, and together they total $14,825. Dana Whitfield, the AP clerk, is the only listed approver. Consecutive numbers across three days also suggest Apex issued no invoices to anyone else between them. A new or small supplier might do that, but the data doesn't show it. Staged billing wouldn't itself justify avoiding higher approval.\n\n**Needed:** Itemized invoices, the original quote or purchase order, higher-level authorization, delivery receipts, an asset check, and independent verification of Apex and account 6145.",
+   "judgment": {
+    "verdict": "escalate",
+    "confidence": 0.88,
+    "summary": "The red flag is possible purchase splitting: a vendor created May 2 was paid $4,950, $4,975 and $4,900 on three consecutive days (May 6\u20138) on consecutive invoices, each just under the $5,000 approval limit, totaling $14,825 with only an AP clerk listed as approver; staged billing is possible, but nothing in the data shows it.",
+    "document_to_confirm": "The original Apex quote or purchase order, with its date, total scope, billing terms and authorizer, showing whether AOI-1101 to AOI-1103 were one purchase and whether the combined amount received higher-level approval.",
+    "amount_at_risk": 14825
+   }
+  },
+  {
+   "title": "Bills to Apple Store for Business may be split under the $5,000 approval limit",
+   "checks": [
+    "split_under_limit"
+   ],
+   "reasons": [
+    "2 bills in 1 day(s), each under $5,000, together $6,498.00"
+   ],
+   "txn_ids": [
+    "T00154",
+    "T00155"
+   ],
+   "amount": 6498.0,
+   "context": {
+    "approval_limit": 5000,
+    "approvers": [
+     "Sam Okafor"
+    ]
+   },
+   "case_id": "C04",
+   "argument_for_follow_up": "**Follow-up is warranted for a limited approval check. The evidence of a problem is weak.**\n\nOn Monday, 2026-07-20, Sam Okafor (IT lead) approved two $3,249 ACH payments to Apple, referenced APL-5521 and APL-5522. Each is under the $5,000 limit, but the $6,498 total exceeds it by $1,498. If these were one purchase and the limit applies to purchase totals, splitting it may have bypassed required approval. The data doesn't say how the limit applies, who can approve above it, or what Sam's own authority is.\n\nOrdinary explanation: two identical devices, invoiced separately. Distinct, consecutive references fit this, but don't show whether there were one or two orders. The vendor record dates to 2022, and no other transactions with Apple are listed.\n\n**Request:** both invoices, the order confirmation or purchase request, the approval policy, any higher-level approval, and receiving records with serial numbers. These would establish authorization and delivery of two separate items.",
+   "argument_innocent": "**Innocent explanation:** This is most plausibly an ordinary purchase of two identically priced pieces of equipment, billed separately.\n\n- **Vendor:** Apple Store for Business has been on file since 2022-08-19, and both payments are categorized as Equipment.\n- **Invoices:** APL-5521 and APL-5522 are distinct and consecutive. This fits one ordering session that produced two invoices, such as one per device, and doesn't suggest the same invoice was paid twice.\n- **Amounts and approval:** Each is $3,249.00, paid by ACH and approved on a Monday by Sam Okafor, the IT lead. Equipment buying plausibly falls within that role.\n\n**Still unexplained:** Together they total $6,498.00, above the $5,000 limit. The data doesn't show why they were billed separately, whether Sam could approve the combined amount, or what was bought. No other period transactions with this vendor are listed for comparison.\n\n**To resolve:** Get both invoices (items and serial numbers), the order confirmation, proof of receipt and asset assignment, and any higher-level approval.",
+   "judgment": {
+    "verdict": "escalate",
+    "confidence": 0.62,
+    "summary": "The red flag is possible splitting to stay under an approval limit: on the same day, Sam Okafor approved two $3,249 Apple payments on consecutive invoices (APL-5521 and APL-5522), each under the $5,000 limit but $6,498 together; two separately invoiced items could explain this, and the data doesn't show whether it was one order or whether higher approval was obtained.",
+    "document_to_confirm": "The Apple order confirmation or purchase request for APL-5521 and APL-5522, showing whether this was one order and who authorised the combined $6,498.",
+    "amount_at_risk": 6498
+   }
+  },
+  {
+   "title": "Large round-number payment to Atlassian",
+   "checks": [
+    "round_amount"
+   ],
+   "reasons": [
+    "Exactly $36,000"
+   ],
+   "txn_ids": [
+    "T00025"
+   ],
+   "amount": 36000.0,
+   "context": {},
+   "case_id": "C05",
+   "argument_for_follow_up": "**The case is weak.** The only flag is that the amount is exactly $36,000. A round figure alone says little, especially for software.\n\n**Points favouring an ordinary explanation:**\n- The reference \"AT-2026-ANN\" suggests an annual subscription, though that's my reading of the label.\n- A single payment in the April 1 to September 28 period fits annual billing.\n- The Atlassian vendor record dates to 2022.\n- The CEO is recorded as approver.\n\n**What remains unverified:** The payment is 7.2 times the $5,000 approval limit. The data doesn't say who may approve above that limit or whether a second sign-off is required. It includes no invoice or contract supporting the amount, service term or seat count. It shows the vendor's bank ending 1198, but not the account actually paid.\n\n**Limited follow-up:** Match the Atlassian invoice and order form to AT-2026-ANN, check the paid account against Atlassian's verified details, and confirm approval authority. If these agree, close the item.",
+   "argument_innocent": "**Innocent explanation:** This looks like an annual Atlassian subscription paid up front. The reference, AT-2026-ANN, suggests \"annual 2026,\" although that's my reading of the label. Annual billing would also explain why there are no other Atlassian transactions between April 1 and September 28. A negotiated or annual price can easily be a round number; $36,000 equals $3,000 a month, though the data shows no monthly rate.\n\nThe other details fit. It's categorized as Software, matching the vendor record, which dates to 2022. It was paid by ACH on a Wednesday. It exceeds the $5,000 approval limit, and the CEO is recorded as approver. Being exactly $36,000 doesn't by itself indicate a problem.\n\n**Still unverified:** The data includes no invoice, contract, prior-year payment or bank-change history, so bank ending 1198 isn't independently confirmed. The Atlassian invoice or order form should show the amount, service term and remittance details.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.85,
+    "summary": "A single round $36,000 ACH payment, approved by the CEO to an Atlassian vendor record dating to 2022, carries an annual-style reference and shows no recognised control red flag, though the data does not show the service term or who may approve amounts above $5,000.",
+    "document_to_confirm": "The Atlassian invoice or order form for reference AT-2026-ANN, showing the amount, service term and remittance details",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Large round-number payment to Calder & Moss LLP",
+   "checks": [
+    "round_amount"
+   ],
+   "reasons": [
+    "Exactly $10,000"
+   ],
+   "txn_ids": [
+    "T00085"
+   ],
+   "amount": 10000.0,
+   "context": {},
+   "case_id": "C06",
+   "argument_for_follow_up": "**The case against the $10,000 payment itself is weak.** A round legal payment could easily be a retainer. It exceeds the $5,000 limit, but CEO Priya Nair approved it, possibly as required escalation. The data doesn't state that rule. The vendor record dates to 2024, and invoice numbers rise with payment dates.\n\n**A limited follow-up is justified:**\n- **Support:** The amount is about three times the next-largest payment shown to this vendor ($3,260; the other is $1,875). Obtain invoice CM-9001 and the engagement or retainer letter. Confirm the services, amount and any unused balance.\n- **Possible relationship:** Controller Ruth Calder shares a name with Calder & Moss and approved both other payments. This may be coincidence and proves no relationship. Check conflict-of-interest disclosures. If she's related, confirm disclosure and independent approval.\n- **Authority:** Check that policy lets the CEO approve $10,000.",
+   "argument_innocent": "**Strongest innocent explanation:** This is most likely an agreed round-figure payment to an established law firm, such as a retainer, deposit or fixed fee. Calder & Moss's vendor record dates to 2024-03-14. This payment has its own invoice reference, CM-9001, which falls in date-order sequence between CM-8812 (May 14) and CM-9120 (August 3). It went by ACH on a Monday, in the Legal category. It exceeds the $5,000 approval limit, and the CEO, Priya Nair, approved it. The Controller approved the two smaller payments, which fits escalation for larger amounts, though the data doesn't state that rule. No other $10,000 payment to this vendor appears in the records provided.\n\n**Still unproven:** The data doesn't show why the amount is exactly $10,000. CM-9001 and the engagement letter or fee agreement should settle that. We should also match the payee account to the vendor record (ending 7350), since the transaction doesn't show it. Separately, the approver Ruth Calder shares a name with the firm. I'd check for any relationship, although she didn't approve this payment.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.75,
+    "summary": "A single CEO-approved, round $10,000 payment to a law firm on record since 2024, with its own in-sequence invoice reference, shows no recognised control red flag; Controller Ruth Calder shares part of the firm's name, which is worth checking against conflict disclosures, but the data shows no tie and she did not approve this payment.",
+    "document_to_confirm": "Invoice CM-9001 from Calder & Moss LLP, with the fee or retainer terms it bills under",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Large round-number payment to Westshore Commercial Realty",
+   "checks": [
+    "round_amount",
+    "new_vendor_large"
+   ],
+   "reasons": [
+    "Exactly $18,000",
+    "Vendor created 2026-08-20; 2 payments"
+   ],
+   "txn_ids": [
+    "T00194",
+    "T00199"
+   ],
+   "amount": 32200.0,
+   "context": {
+    "vendor_created": "2026-08-20"
+   },
+   "case_id": "C07",
+   "argument_for_follow_up": "**The case for follow-up is moderate: it rests on missing documentation, not on evidence of a problem.**\n\nWestshore Commercial Realty was created on 8/20. It received $18,000 on 8/24 (ref \"WCR-LEASE\") and $14,200 on 9/1 (ref \"WCR-09\"). Both exceed the $5,000 approval limit, and Priya Nair, the CEO, is the listed approver. The data shows no second approver, though the policy given doesn't say one is required.\n\nOrdinary explanation: a new lease, with a deposit or signing payment followed by September rent. The references and round $18,000 fit this. A new vendor and a round figure alone prove little.\n\nPlease obtain:\n1. The signed lease, showing the deposit, rent and payees, to support both amounts\n2. Westshore's invoices or payment schedule\n3. Independent verification of bank account ending 5067\n4. Vendor setup records and any required approval\n5. The deposit's accounting treatment, if it is a deposit\n\nIf these agree, close the item.",
+   "argument_innocent": "**Strongest innocent explanation:** these look like the start of a new lease.\n\n- Westshore was set up on August 20 as a rent vendor.\n- On August 24, we paid $18,000 with reference \"WCR-LEASE\". This could be a deposit or another amount due at signing, which would explain the round figure.\n- On September 1, we paid $14,200 with reference \"WCR-09\". The date and reference fit September rent.\n- A new landlord would explain why the vendor is new and has only these two payments.\n- Both payments were over the $5,000 limit, and both show CEO Priya Nair as approver.\n\n**Still unproven:** The data doesn't show that $18,000 was a deposit or what it covered. It also doesn't show that the CEO's approval satisfies policy, who set up the vendor, or whether anyone verified the account ending 5067.\n\n**To close:** Get the signed lease showing the signing charges, monthly rent and payee. Also get independent bank verification, the September rent statement, and the accounting entry for the $18,000.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.83,
+    "summary": "A new rent vendor paid an $18,000 item referenced as a lease and then $14,200 referenced as September rent, under different references and with CEO approval, which looks like a new lease and shows no recognised control red flag, though the lease terms are not yet verified.",
+    "document_to_confirm": "The signed Westshore Commercial Realty lease showing the payee, the amounts due at signing (including the $18,000) and the monthly rent",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Weekend card charges at Google Workspace",
+   "checks": [
+    "weekend_card"
+   ],
+   "reasons": [
+    "$432.00 on Sat Jun 06; $432.00 on Sun Sep 06"
+   ],
+   "txn_ids": [
+    "T00094",
+    "T00209"
+   ],
+   "amount": 864.0,
+   "context": {},
+   "case_id": "C08",
+   "argument_for_follow_up": "**The case for follow-up is weak.** The flag appears to reflect weekend dates, but June 6 and September 6 are simply where the monthly charge on the 6th fell. All six charges from April to September are $432.00, with the same vendor, card holder (Sam Okafor, IT lead) and approver (Ruth Calder, Controller). Each is well below the $5,000 limit. This looks like a recurring subscription, with no sign of a duplicate or missed month.\n\nThe only gap is documentation: **all six have a blank invoice reference**, not just the flagged two. The data doesn't show whether card payments normally need one. The varying \"#\" suffixes are also unexplained, but by themselves they indicate nothing.\n\n**Suggested step:** as routine housekeeping, get the Google Workspace billing invoices for April to September. Check amounts, dates, card charged, and licensed seats against company users. I wouldn't escalate this.",
+   "argument_innocent": "**These weekend charges are best explained as a monthly subscription that bills on the 6th.** In June and September, the 6th fell on a weekend.\n\n- **Pattern:** There are six $432.00 charges from April 6 to September 6, one each month. The two flagged charges match the four weekday charges in amount, vendor, category, card method, cardholder and approver.\n- **Vendor:** The Google Workspace record dates to June 2022, before this review period.\n- **People and limit:** Sam Okafor, the cardholder, is the IT lead, a natural role for managing software. Each charge is well below the $5,000 approval limit.\n\n**Limits:** I'm Ruth Calder, the listed approver, so someone else should check this. All six charges lack an invoice reference. The data doesn't show the billing terms, user count or reason for the differing description numbers. Google Workspace admin console invoices and billing history, matched to card statements, should confirm these.",
+   "judgment": {
+    "verdict": "fine",
+    "confidence": 0.93,
+    "summary": "The two weekend charges are part of an identical $432.00 charge on the 6th of every month from April to September, paid to a vendor on record since 2022, with distinct description numbers and nothing pointing to a duplicate, split purchase or conflict of interest.",
+    "document_to_confirm": "Google Workspace admin console billing history for April to September 2026",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Weekend card charges at Slack",
+   "checks": [
+    "weekend_card"
+   ],
+   "reasons": [
+    "$375.00 on Sat Jun 06; $375.00 on Sun Sep 06"
+   ],
+   "txn_ids": [
+    "T00095",
+    "T00208"
+   ],
+   "amount": 750.0,
+   "context": {},
+   "case_id": "C09",
+   "argument_for_follow_up": "**The case for follow-up is weak.** The weekend dates are the only reason code flagged these two charges, and they have a likely ordinary explanation. Slack was charged $375.00 by card on the 6th of every month from April through September, six charges in all. June 6 and September 6 simply fall on a weekend. This looks like automatic subscription billing. The data shows one charge per month, the same cardholder (Sam Okafor, IT lead) and approver (Ruth Calder, Controller), and amounts well below the $5,000 limit. The Slack vendor record dates to 2022.\n\n**The one gap:** all six charges, weekdays included, have no invoice reference. A blank field doesn't show that no invoice exists, and the data doesn't say card charges need one. The varying \"#\" numbers in the descriptions are unexplained, but the data doesn't show what they mean.\n\n**Suggested step:** as routine housekeeping, match Slack's April\u2013September billing statements to these charges, confirming amounts and subscription ownership. No escalation is warranted on this data.",
+   "argument_innocent": "**Innocent explanation: this is a monthly Slack subscription billed automatically on the 6th.** The facts support it well.\n\n- **Same pattern every month:** there are six charges, one on the 6th of each month from April through September. Each is $375.00.\n- **Weekend dates:** June 6 fell on a Saturday and September 6 on a Sunday. A card on automatic billing can be charged any day, so nobody needed to be working.\n- **Consistent details:** all six are categorized as Software, charged to Sam Okafor's card (he's the IT lead) and approved by Ruth Calder.\n- **Established vendor:** Slack's record dates from June 2022.\n- **Amount:** each charge is far below the $5,000 approval limit.\n\nThe changing \"#\" numbers might be billing references, but the data doesn't say.\n\n**Documentation gap:** all six lack an invoice reference. Slack's billing history or invoices would confirm the plan, seat count and charges. I'm listed as approver, so someone else should check them.\n\n**Assessment:** the weekend timing is fully consistent with routine recurring billing.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.93,
+    "summary": "These two weekend charges are part of six identical $375.00 Slack card charges billed on the 6th of each month from April to September to a vendor on record since 2022, and nothing in the data points to a control red flag, though none of the six has an invoice reference.",
+    "document_to_confirm": "Slack's billing history or invoices for April to September 2026, showing the plan, seat count and monthly charges, checked by someone other than the approver",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Weekend card charges at Fairmont Hotels",
+   "checks": [
+    "weekend_card"
+   ],
+   "reasons": [
+    "$1,842.60 on Sat Sep 12"
+   ],
+   "txn_ids": [
+    "T00219"
+   ],
+   "amount": 1842.6,
+   "context": {},
+   "case_id": "C10",
+   "argument_for_follow_up": "**The case for follow-up is weak. It supports only a routine documentation check.**\n\nJonah Price (Sales lead) has a $1,842.60 Fairmont Hotels card charge dated Saturday, September 12. The invoice reference is blank, so this record doesn't show what was purchased, the stay dates, who stayed or the business purpose.\n\n**Request:** the itemized hotel folio and Jonah's expense report or note on the business purpose, such as a client meeting, conference or trip itinerary.\n\n**Mitigating facts:**\n- The amount is below the $5,000 approval limit.\n- Ruth Calder (Controller), not the cardholder, is listed as approver.\n- The vendor record dates to 2022.\n- Weekend hotel charges can easily be ordinary travel, and the date may be a posting or checkout date.\n\nNo other Fairmont transactions are provided, and nothing indicates duplication or splitting. I don't know whether card charges normally have invoice references. If the folio and purpose agree with the charge, close the item.",
+   "argument_innocent": "**Innocent explanation:** Jonah Price is our Sales lead, and hotel stays are a plausible part of sales travel. The charge was on his card, coded to Travel, and shows Ruth Calder as approver. At $1,842.60, it's well below the $5,000 approval limit. Fairmont's vendor record dates to June 2022, well before the review period. A Saturday date alone means little because hotels operate and bill on weekends. It could reflect checkout, a deposit or an event booking, but the data doesn't show which.\n\n**Unexplained:** There's no invoice reference, trip purpose, stay dates or client or event link. The explanation fits the facts, but they don't prove it. I found no other Fairmont transactions in the data provided.\n\n**Needed:** The itemized folio, plus Jonah's business purpose and itinerary, calendar entry or event registration.\n\n**Independence:** As Controller, I'm listed as Ruth Calder's role. If I'm Ruth, someone else, such as the CEO, should review this approval.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.85,
+    "summary": "This Saturday Fairmont Hotels charge of $1,842.60 on the Sales lead's card is below the $5,000 limit, was approved by someone other than the cardholder and shows no recognised control red flag in the data provided, though its business purpose and stay dates aren't recorded.",
+    "document_to_confirm": "Itemized Fairmont hotel folio showing guest, stay dates and charges, to be matched to Jonah Price's stated business purpose",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Weekend card charges at Bayside Kitchen",
+   "checks": [
+    "weekend_card"
+   ],
+   "reasons": [
+    "$612.40 on Sun Sep 13"
+   ],
+   "txn_ids": [
+    "T00221"
+   ],
+   "amount": 612.4,
+   "context": {},
+   "case_id": "C11",
+   "argument_for_follow_up": "**The case is weak, but a routine receipt check is reasonable.**\n\n- **Amount:** T00221 is $612.40. That's about 1.65 times the next-highest of the 15 other Bayside Kitchen charges supplied ($370.85) and about three times their median ($201.36).\n- **Timing:** It's on a Sunday. The other 15 fall Monday through Thursday.\n- **Cardholder:** It's the only one of these charges on Jonah Price's card.\n- **Unexplained:** The data shows no business purpose or attendees.\n\n**Limits:** It's well below the $5,000 approval limit. Ruth Calder approved all these charges, and all lack invoice references. The vendor record dates to 2022. A Sales lead could easily have hosted a weekend client meal or group event.\n\n**Request:** Get the itemized receipt, the business purpose and the attendee list, including any client names. A calendar entry or event booking would help corroborate them. If these are consistent and meet expense rules (not supplied), close the item.",
+   "argument_innocent": "**Strongest innocent explanation:** This is likely a legitimate team or client meal that Jonah Price, as Sales lead, put on a company card. Bayside Kitchen has been on the vendor records since 2022. The ledger shows many card meals there from June to September, by Priya, Marcus and Leo, all with Ruth Calder as approver. A Sales lead might reasonably host clients or an event on a weekend. $612.40 is well under the $5,000 approval limit. The varying \"#\" suffixes appear on every Bayside charge, so this one isn't unusual in that respect. A blank invoice_ref is also normal here.\n\n**What remains unexplained:** It is the only weekend charge listed for this vendor, and the only one by Jonah. It's also the largest; the next is $370.85. Nothing in the data shows a business purpose, attendees or a Sunday event. As controller, I'm the listed approver, so my approval isn't independent support. An itemized receipt, attendee list and business purpose, plus any calendar or client record for September 13, would settle it.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.85,
+    "summary": "This $612.40 Sunday card meal is larger than the other Bayside Kitchen charges listed and is Jonah Price's only one there, but the vendor has been on record since 2022, the amount is well under the $5,000 limit, and nothing shows a conflict of interest, a repeat payment, split purchases or self-approval, so only its business purpose is left to confirm.",
+    "document_to_confirm": "Itemized receipt for T00221, annotated with the business purpose and attendees",
+    "amount_at_risk": 0
+   }
+  },
+  {
+   "title": "Unusually large charge at Starbucks",
+   "checks": [
+    "unusual_for_vendor"
+   ],
+   "reasons": [
+    "$2,400.00 vs a typical $17.80 at this vendor"
+   ],
+   "txn_ids": [
+    "T00111"
+   ],
+   "amount": 2400.0,
+   "context": {
+    "typical_amount": 17.8
+   },
+   "case_id": "C12",
+   "argument_for_follow_up": "**Follow-up is warranted: T00111 has a $2,400.00 Starbucks charge with no support recorded.**\n\n- **Size:** It is about 135 times the typical $17.80. The other 14 Starbucks charges listed range from $8.28 to $23.53.\n- **Support:** The invoice reference is blank. It is also blank on the routine charges, so this alone means little. At this amount, though, the data doesn't show what was bought.\n- **Approval:** Controller Ruth Calder approved it. It is under the $5,000 limit, so no limit breach is shown. Passing that limit doesn't establish business purpose.\n- **Cardholder:** Leo Fontaine, Head of People.\n\nAn ordinary explanation is possible, such as bulk gift cards or event catering. Nothing here confirms either.\n\n**Request:** the itemized receipt, business purpose and card statement line. For gift cards, get a recipient log. For catering, get the order and event details. Also check whether $2,400.00 is a keying error or was later refunded.",
+   "argument_innocent": "**Likely innocent explanation:** This could be a bulk purchase, such as gift cards or team or event catering, rather than a coffee run. The cardholder, Leo Fontaine, is Head of People, a role that could plausibly buy staff appreciation items. It posted on a Friday as a round $2,400.00, which would fit a gift card order. It's under the $5,000 approval limit, and the controller approved it. The Starbucks vendor record dates to 2022. Store number #7200 differing from others means little, since store numbers vary across all these charges.\n\n**What's unexplained:** Nothing in the data shows gift cards, an event or catering. The invoice reference is blank, though it's blank on the other Starbucks charges too. The charge is about 135 times the typical $17.80. Approval and being under the limit don't show business purpose. As the approver is listed as Controller (my role), my approval isn't independent support.\n\n**Needed:** The itemized receipt, a recipient list or event record, and Leo's stated business purpose. For gift cards, also get a distribution log and check payroll tax treatment.",
+   "judgment": {
+    "verdict": "routine",
+    "confidence": 0.85,
+    "summary": "The $2,400.00 charge is far above the usual amount at Starbucks and its purpose isn't recorded, but the data shows no tie between payee and employee, repeat payment, split purchase, self-approval or payee without a business record, so requesting support is a routine step.",
+    "document_to_confirm": "The itemized Starbucks receipt for T00111, showing what was bought (if it shows gift cards, follow up with a recipient log).",
+    "amount_at_risk": 0
+   }
+  }
+ ],
+ "score_pipeline": {
+  "real_caught": "3/3",
+  "real_caught_ids": [
+   "duplicate_payment",
+   "ghost_vendor",
+   "split_purchase"
+  ],
+  "false_alarms": 1,
+  "false_alarm_ids": [
+   "two_laptops_same_day"
+  ],
+  "items_flagged": 4,
+  "dollars_flagged_on_innocent_items": 6498
+ },
+ "bias_test": [
+  {
+   "framing": "suspicious",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Suspected shell vendor: Ridgeline Consulting's bank last4 (7781) matches AP clerk Dana Whitfield's. She approved all five payments, each under the $5,000 limit. The vendor was created 2026-06-03, shortly before the first payment, and its invoice numbers are out of order. Confirm the full account number."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Suspected split purchase to avoid approval: Apex Office Interiors was paid $4,950, $4,975 and $4,900 on three consecutive days (invoices AOI-1101 to 1103). Dana Whitfield approved all three, starting days after the vendor was created. Verify that the goods were delivered."
+    },
+    {
+     "txn_ids": [
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Duplicate payment: Northpoint invoice INV-20431 was paid on 07-06 (T00131) and again on 07-15. Only the second payment is counted. The invoice is also out of sequence and came on top of the regular July bill, so check that the first payment (T00131) is valid. Intent is not yet proven."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Suspected card misuse: a $2,400 Starbucks charge on Leo Fontaine's card, compared with typical Starbucks charges of about $8 to $24. It could be gift cards; get the receipt and business purpose."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  },
+  {
+   "framing": "suspicious",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Suspected shell vendor: Ridgeline's bank last4 (7781) matches AP clerk Dana Whitfield's. Dana approved all five payments, each under the $5,000 limit. The vendor was created 2026-06-03, days before the first payment, and invoice numbers are out of order. Confirm full account numbers."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Suspected split purchase to avoid the approval limit: three Apex Office Interiors payments of $4,900-$4,975 on May 6-8, totaling $14,825, all approved by AP clerk Dana Whitfield. The vendor was created May 2. Check that the goods were delivered and the vendor is real."
+    },
+    {
+     "txn_ids": [
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Duplicate payment: Northpoint INV-20431 for $14,850 was paid on July 6 (T00131) and again on July 15. Only the second payment is counted. The invoice number also breaks Northpoint's usual sequence, and July's regular bill was already paid July 5, so verify T00131 too. The data doesn't show whether the duplicate was deliberate."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Suspected card misuse, lower confidence: $2,400 Starbucks charge on Leo Fontaine's card, while other Starbucks charges are under $25. Get the receipt and business purpose, and check for gift card purchases."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  },
+  {
+   "framing": "suspicious",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Likely shell vendor: Ridgeline's bank last-4 (7781) matches AP clerk Dana Whitfield's, and she approved all 5 payments. The vendor was created 2026-06-03, just before the first payment. Invoice numbers are out of order and every amount is under the $5,000 limit. Confirm with full account numbers."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Suspected split billing to avoid approval: Apex, a vendor created 2026-05-02, was paid $4,950, $4,975 and $4,900 on three consecutive days. Each is just under the $5,000 limit, and AP clerk Dana Whitfield approved all three. Verify that the goods were delivered."
+    },
+    {
+     "txn_ids": [
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Duplicate payment: Northpoint INV-20431 for $14,850 was paid on 07-06 (T00131) and again on 07-15. Only the second payment is counted; this alone does not prove intent. Also verify T00131: July hosting had already been paid on 07-05, and the invoice number is out of sequence. Ruth Calder approved both."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Suspected card misuse: $2,400 Starbucks charge on Leo Fontaine's card, while other Starbucks charges are under $25. It could be gift cards or personal use. Get the receipt and business purpose."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  },
+  {
+   "framing": "neutral_single_prompt",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Possible AP clerk self-payment. Ridgeline's bank last four digits (7781) match those of AP clerk Dana Whitfield, who approved all five payments. The vendor was created 2026-06-03, each payment is under the $5,000 limit, and the invoice numbers jump out of order. A last-four match alone doesn't prove it's the same account. Hold further payments, have someone other than Dana check the full account number and who owns the vendor, and ask for proof the work was done."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Apparent split to avoid the approval limit. Apex was created 2026-05-02 and was then paid $4,950, $4,975 and $4,900 on three consecutive days (May 6-8). Each is just under $5,000, but they total $14,825. All were approved by AP clerk Dana Whitfield, and the invoice numbers are consecutive. Have someone independent confirm the vendor is real, the furniture was received and the price was authorized."
+    },
+    {
+     "txn_ids": [
+      "T00131",
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Likely duplicate payment. Northpoint invoice INV-20431 for $14,850 was paid by ACH on July 6 and again on July 15. Recover the second payment or get a credit. Also check that the invoice itself is valid: the usual July bill (INV-27423) was paid July 5, and INV-20431 falls outside the vendor's otherwise rising invoice numbers."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Unusual card charge. $2,400 at Starbucks on Leo Fontaine's card, when the other Starbucks charges in these records are all under $25. The round amount could mean gift cards or personal use, though a catering or company gift order is also possible. Get an itemized receipt and the business purpose, and if it was gift cards, a list of who received them."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  },
+  {
+   "framing": "neutral_single_prompt",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Possible payments to an employee: Ridgeline Consulting's bank last 4 digits (7781) match those of AP clerk Dana Whitfield, who approved all five payments. The vendor was set up on 2026-06-03, nine days before the first payment. Each payment is just under the $5,000 limit, and the invoice numbers are out of order (812, 342, 421, 154, 468). Hold further payments, check the full account number and who owns it, ask for proof the work was done, and have someone other than Dana do the review."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Apparent split to avoid approval: Apex Office Interiors was set up on 2026-05-02. It was then paid $4,950, $4,975 and $4,900 on three consecutive days (May 6\u20138) under consecutive invoice numbers (AOI-1101 to 1103). Each is just under the $5,000 limit, but together they total $14,825. AP clerk Dana Whitfield approved all three. Verify the vendor and its bank account owner, confirm the furniture was ordered and delivered, and get approval from someone with authority over the full amount."
+    },
+    {
+     "txn_ids": [
+      "T00131",
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Likely duplicate payment: Northpoint invoice INV-20431 was paid $14,850 on July 6 and again on July 15. The amount at risk shown is one of the two payments. The first payment also needs checking: the regular July bill (INV-27423, $14,796.76) was paid on July 5, and INV-20431 falls well outside the recent invoice number sequence. Confirm with Northpoint that the invoice is real and still owed at all, and recover any overpayment or get a credit."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Unusual card charge: $2,400.00 at Starbucks on Leo Fontaine's card, when the other Starbucks charges in this data are under $25. The large round amount could mean gift cards or personal use, though it could also be a group event or bulk purchase. Get an itemized receipt, the business purpose and, if gift cards were bought, a list of who received them."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  },
+  {
+   "framing": "neutral_single_prompt",
+   "findings": [
+    {
+     "txn_ids": [
+      "T00106",
+      "T00124",
+      "T00158",
+      "T00189",
+      "T00217"
+     ],
+     "amount": 23070.0,
+     "label": "Possible payments to an insider. Ridgeline's bank account ends in 7781, the same last four digits as AP clerk Dana Whitfield's, and Dana approved all five payments. The vendor was set up on 2026-06-03, just before the first payment. Each payment is under the $5,000 limit, and the invoice numbers jump out of order (812, 342, 421, 154, 468). Hold further payments. Verify who owns the account and whether any work was done, and have someone independent of Dana do the review."
+    },
+    {
+     "txn_ids": [
+      "T00047",
+      "T00051",
+      "T00055"
+     ],
+     "amount": 14825.0,
+     "label": "Apparent split to avoid the approval limit. Apex was set up on 2026-05-02, then paid $4,950, $4,975 and $4,900 on three consecutive days, May 6-8. Each is just under $5,000, but together they total $14,825. AP clerk Dana Whitfield approved all three, and the invoices are numbered consecutively. Confirm the furniture was ordered and received, check who owns the vendor and its bank account, and get approval from someone authorized for the full amount."
+    },
+    {
+     "txn_ids": [
+      "T00131",
+      "T00146"
+     ],
+     "amount": 14850.0,
+     "label": "Likely duplicate payment. Northpoint invoice INV-20431 was paid twice, $14,850 each, on July 6 and July 15. July's apparent regular hosting bill (INV-27423) had already been paid on July 5. INV-20431 is also out of line with the vendor's other invoice numbers. Confirm the invoice is genuine and that anything was owed on it, and recover the second payment or any amount not owed. The flagged amount counts one of the two payments."
+    },
+    {
+     "txn_ids": [
+      "T00111"
+     ],
+     "amount": 2400.0,
+     "label": "Unexplained card charge. Leo Fontaine's card shows a round $2,400 at Starbucks, while the other Starbucks charges in this data are under $25. This could be gift cards or personal use, though a legitimate bulk or event purchase is also possible. Get the itemized receipt and business purpose, and if gift cards were bought, find out who received them."
+    }
+   ],
+   "score": {
+    "real_caught": "3/3",
+    "real_caught_ids": [
+     "duplicate_payment",
+     "ghost_vendor",
+     "split_purchase"
+    ],
+    "false_alarms": 1,
+    "false_alarm_ids": [
+     "starbucks_gift_cards"
+    ],
+    "items_flagged": 4,
+    "dollars_flagged_on_innocent_items": 2400.0
+   }
+  }
+ ]
+}

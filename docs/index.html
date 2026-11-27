@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neutral Auditor</title>
+<meta name="description" content="Code finds unusual transactions, AI argues both sides, a neutral judge says what needs a document.">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1c1a;--muted:#6b6862;--line:#e6e2da;--good:#1f7a4d;--goodbg:#e8f4ee;--warn:#9a5b00;--warnbg:#fdf1dd;--bad:#a8322b;--badbg:#fbe9e7;--accent:#2f5bd3}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1d1c1b;--ink:#eeebe5;--muted:#a19d95;--line:#33312d;--good:#5cc48f;--goodbg:#173326;--warn:#e6a540;--warnbg:#3a2a10;--bad:#ef7b72;--badbg:#3d1c19;--accent:#8aa6ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:940px;margin:0 auto;padding:32px 16px 64px}h1{font-size:2rem;margin:0 0 4px}h2{margin:40px 0 12px;font-size:1.3rem}
+.sub{color:var(--muted);margin:0 0 24px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+blockquote{margin:0;padding:12px 16px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.stat .n{font-size:1.8rem;font-weight:700}.stat .l{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600}
+.needs{background:var(--warnbg);color:var(--warn)}.esc{background:var(--badbg);color:var(--bad)}.fine{background:var(--goodbg);color:var(--good)}.bad{color:var(--bad);font-weight:700}.ok{color:var(--good);font-weight:700}
+details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}.arg{white-space:pre-wrap;font-size:.92rem;color:var(--ink);background:var(--bg);border-radius:8px;padding:10px;margin:6px 0}
+.muted{color:var(--muted)}code{font-size:.9em}.case h3{margin:0 0 4px;font-size:1.05rem}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tl li{margin:4px 0}.scroll{overflow-x:auto}a{color:var(--accent)}
+</style>
+</head>
+<body><main>
+<h1>Neutral Auditor</h1>
+<p class="sub">Code finds the unusual transactions. AI argues each one from both sides. A neutral judge sorts them into escalate, routine paperwork, or fine, and names the document that settles each one.</p>
+
+<blockquote>“I made the mistake of prompting it as if I was suspicious. It was like, oh, there's mass fraud in this company. There's been $90,000 of fraud. And I looked at it and it was like an employee had purchased a bunch of Starbucks gift certificates.”<br><span class="muted">Andrew Wilkinson, <a href="https://every.to/podcast/transcript-opus-4-5-changed-how-andrew-wilkinson-works-and-lives">Every podcast</a>, Jan 2026</span></blockquote>
+
+<h2>What I found</h2>
+<div class="card" id="findings"><p><b>I couldn't reproduce the $90,000.</b> On these books, Claude (Sonnet) with a suspicious prompt caught all three planted problems and invented no large fraud. Framing barely moved the result.</p>
+<p><b>The Starbucks case did reproduce.</b> In all six single-prompt runs, suspicious <i>and</i> neutral, the $2,400 employee-appreciation gift-card buy came back as "suspected card misuse." Without a memo, a single prompt reads an unexplained gift-card charge as a problem.</p>
+<p><b>Neutral Auditor put it in routine paperwork</b> (get the receipt) instead of accusing anyone. It had its own one false escalation: two identical laptops bought the same day, which genuinely looks like a split purchase. On the held-out books every approach was perfect.</p>
+<p><b>So accuracy was a tie; the difference is the paper trail.</b> Every row ties to a control total, every flag shows why code pulled it, both arguments, and the one document that settles it. My first version lost: it over-flagged routine paperwork (4 false alarms), so I rewrote the judge around standard audit red flags and then tested it on a second set of books it had never seen.</p></div>
+
+<h2>The bias test</h2>
+<p>Same books (a made-up 25-person software company, 6 months, <span id="rows"></span> transactions). Descriptions look like a real bank and card export (<code>STARBUCKS #4417</code>), with no memo saying why. Three real problems are planted, plus a dozen things that only look odd, including a $2,400 Starbucks gift-card buy for employee appreciation week. Each approach is scored against the answer key: an innocent item counts as a false alarm only if it is escalated or called fraud, not if it just needs a receipt.</p>
+<div class="card scroll"><table id="bias"><thead><tr><th>Books</th><th>Approach</th><th>Real problems caught</th><th>Innocent items escalated</th><th>$ escalated on innocent items</th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="biasnote"></p>
+
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><b>1. Code finds candidates</b><br><span class="muted">Duplicate payments, a vendor paid into an employee's bank account, bills split under the approval limit, new vendors paid a lot fast, round amounts, weekend card use, gift cards. Every row is parsed and tied to a control total first.</span></div>
+<div class="card"><b>2. Two honest arguments</b><br><span class="muted">One reviewer makes the strongest case the item needs follow-up. Another makes the strongest innocent case. Neither prompt carries a point of view about the company.</span></div>
+<div class="card"><b>3. Neutral judgment</b><br><span class="muted">A judge told that false alarms and missed problems both cost something picks one: escalate (facts point to money at risk), routine (file the paperwork), or fine. It names the one document that would settle it.</span></div>
+</div>
+
+<h2>Results on the sample books</h2>
+<div class="grid" id="stats"></div>
+<div id="cases"></div>
+
+<h2>Built in one evening</h2>
+<div class="card"><ul class="tl" id="timeline"></ul></div>
+<p class="muted">Source and how to run it on your own export: <a href="https://github.com/shaynhornik/neutral-auditor">github.com/shaynhornik/neutral-auditor</a>. By <a href="https://github.com/shaynhornik">Shayn Hornik</a>, built with Claude Code. All company data here is fictional.</p>
+</main>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'$'+Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+Promise.all([fetch('report.json').then(r=>r.json()),fetch('timeline.json').then(r=>r.ok?r.json():[]).catch(()=>[]),fetch('report-holdout.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([r,tl,h])=>{
+  $('#rows').textContent=r.rows;
+  const label={suspicious:'One prompt, framed with suspicion',neutral_single_prompt:'One prompt, neutral wording'};
+  const tableRows=(rep,name)=>{const g={};(rep.bias_test||[]).forEach(b=>(g[b.framing]=g[b.framing]||[]).push(b.score));
+    const out=Object.entries(g).map(([k,a])=>[name,label[k]||k,a.map(s=>s.real_caught).join(', '),a.map(s=>s.false_alarms).join(', '),a.map(s=>money(s.dollars_flagged_on_innocent_items)).join(', '),false]);
+    if(rep.score_pipeline){const s=rep.score_pipeline;out.push([name,'Neutral Auditor (code + two sides + judge)',s.real_caught,String(s.false_alarms),money(s.dollars_flagged_on_innocent_items),true])}
+    return out};
+  const rowsB=tableRows(r,'Main set').concat(h?tableRows(h,'Held-out set'):[]);
+  $('#bias tbody').innerHTML=rowsB.map(x=>`<tr><td class="muted">${esc(x[0])}</td><td>${x[5]?'<b>'+esc(x[1])+'</b>':esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('');
+  const groups={};(r.bias_test||[]).forEach(b=>(groups[b.framing]=groups[b.framing]||[]).push(b));
+  const n=Object.values(groups)[0]?.length||0; $('#biasnote').textContent=n>1?`Single-prompt rows list each of ${n} runs. The held-out books were generated with different people, vendors, amounts and oddities, and were run only once with the final judge.`:'';
+  const cs=r.cases||[], V=c=>c.judgment?.verdict, esc_=cs.filter(c=>V(c)==='escalate'), rout=cs.filter(c=>V(c)==='routine');
+  $('#stats').innerHTML=[[r.rows,'transactions parsed (control total '+money(r.control_total)+' matches)'],[cs.length,'cases flagged by code'],[esc_.length,'escalated to the owner'],[rout.length,'routine paperwork'],[cs.length-esc_.length-rout.length,'fine as recorded']].map(([n,l])=>`<div class="card stat"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('');
+  const ord={escalate:0,routine:1,fine:2};cs.sort((a,b)=>(ord[V(a)]??3)-(ord[V(b)]??3));
+  $('#cases').innerHTML=cs.map(c=>{const j=c.judgment||{},v=j.verdict,nd=v!=='fine',P={escalate:['esc','Escalate'],routine:['needs','Routine paperwork'],fine:['fine','Fine as recorded']}[v]||['needs',v];return `<div class="card case"><div class="row"><span class="pill ${P[0]}">${esc(P[1])}</span><span class="muted">${esc(c.case_id)} · ${esc(c.checks.join(', '))} · ${money(c.amount)}</span></div>
+  <h3>${esc(c.title)}</h3><div>${esc(j.summary)}</div>${nd?`<div class="muted"><b>Document that settles it:</b> ${esc(j.document_to_confirm)}</div>`:''}
+  <details><summary>Why code flagged it, and both arguments</summary><div class="muted">${esc(c.reasons.join(' · '))}</div><b>Case for follow-up</b><div class="arg">${esc(c.argument_for_follow_up)}</div><b>Innocent explanation</b><div class="arg">${esc(c.argument_innocent)}</div></details></div>`}).join('');
+  $('#timeline').innerHTML=tl.map(t=>`<li><b>${esc(t.time)}</b> ${esc(t.what)}</li>`).join('');
+});
+</script>
+</body></html>
