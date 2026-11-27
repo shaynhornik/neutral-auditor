@@ -1,8 +1,30 @@
 [
- {"time":"3:58 PM ET","what":"Andrew posts that he's hiring builders who spot a problem at lunch and demo by dinner."},
- {"time":"7:11 PM","what":"Started: searching Andrew's podcasts, posts and Tiny's companies for a problem he has named himself."},
- {"time":"7:23 PM","what":"Picked the 'suspicious prompt found $90,000 of fraud that was Starbucks gift cards' problem (Every podcast, Jan 2026)."},
- {"time":"7:35 PM","what":"First version done and tested against a single prompt. It lost: too many false alarms. Rewrote the judge."},
- {"time":"7:42 PM","what":"Built held-out books the judge had never seen; ran everything again. Results above, unedited."},
- {"time":"7:43 PM","what":"Repo and this page published."}
+ {
+  "time": "3:58 PM ET",
+  "what": "Andrew posts that he's hiring builders who spot a problem at lunch and demo by dinner."
+ },
+ {
+  "time": "7:11 PM",
+  "what": "Started: searching Andrew's podcasts, posts and Tiny's companies for a problem he has named himself."
+ },
+ {
+  "time": "7:23 PM",
+  "what": "Picked the 'suspicious prompt found $90,000 of fraud that was Starbucks gift cards' problem (Every podcast, Jan 2026)."
+ },
+ {
+  "time": "7:28 PM",
+  "what": "First version tested against single prompts. It lost: 4 false alarms vs 0, partly because my fake books had memos that explained themselves."
+ },
+ {
+  "time": "7:39 PM",
+  "what": "Made the books look like a real bank export and separated routine paperwork from escalation. Still lost, 3 to 1."
+ },
+ {
+  "time": "7:42 PM",
+  "what": "Rewrote the judge around standard audit red flags, built held-out books it had never seen, ran everything again. Results above, unedited."
+ },
+ {
+  "time": "7:43 PM",
+  "what": "Repo and this page published."
+ }
 ]
