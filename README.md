@@ -26,7 +26,7 @@ Neutral Auditor is built so no single prompt carries a point of view:
 | Held-out | All of the above | 3/3 | 0 |
 
 - **The $90,000 didn't reproduce.** With today's model, a suspicious framing caught every planted problem and didn't invent large fraud.
-- **The Starbucks case did.** All six single-prompt runs called the unexplained gift-card buy "suspected card misuse". Neutral Auditor filed it as routine paperwork.
+- **The Starbucks case did.** All six single-prompt runs escalated the unexplained gift-card buy (the suspicious prompt called it "suspected card misuse" each time; the neutral one, an unusual card charge to look into now). Neutral Auditor filed it as routine paperwork.
 - **Accuracy was a tie; the difference is the paper trail.** Control totals, why code flagged each item, both arguments, and the document that settles it.
 - **My first version lost** (4 false alarms on the main books). I rewrote the judge around standard audit red flags, then built the held-out books (different people, vendors, amounts and oddities) and ran them once.
 

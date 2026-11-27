@@ -30,7 +30,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}.arg{white-spa
 
 <h2>What I found</h2>
 <div class="card" id="findings"><p><b>I couldn't reproduce the $90,000.</b> On these books, Claude (Sonnet) with a suspicious prompt caught all three planted problems and invented no large fraud. Framing barely moved the result.</p>
-<p><b>The Starbucks case did reproduce.</b> In all six single-prompt runs, suspicious <i>and</i> neutral, the $2,400 employee-appreciation gift-card buy came back as "suspected card misuse." Without a memo, a single prompt reads an unexplained gift-card charge as a problem.</p>
+<p><b>The Starbucks case did reproduce.</b> In all six single-prompt runs the $2,400 employee-appreciation gift-card buy was escalated: the suspicious prompt called it "suspected card misuse" every time, and the neutral prompt flagged it as an unusual card charge to look into now. Without a memo, a single prompt reads an unexplained gift-card charge as a problem.</p>
 <p><b>Neutral Auditor put it in routine paperwork</b> (get the receipt) instead of accusing anyone. It had its own one false escalation: two identical laptops bought the same day, which genuinely looks like a split purchase. On the held-out books every approach was perfect.</p>
 <p><b>So accuracy was a tie; the difference is the paper trail.</b> Every row ties to a control total, every flag shows why code pulled it, both arguments, and the one document that settles it. My first version lost: it over-flagged routine paperwork (4 false alarms), so I rewrote the judge around standard audit red flags and then tested it on a second set of books it had never seen.</p></div>
 
@@ -41,7 +41,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--accent)}.arg{white-spa
 
 <h2>How it works</h2>
 <div class="grid">
-<div class="card"><b>1. Code finds candidates</b><br><span class="muted">Duplicate payments, a vendor paid into an employee's bank account, bills split under the approval limit, new vendors paid a lot fast, round amounts, weekend card use, gift cards. Every row is parsed and tied to a control total first.</span></div>
+<div class="card"><b>1. Code finds candidates</b><br><span class="muted">Duplicate payments, a vendor paid into an employee's bank account, bills split under the approval limit, new vendors paid a lot fast, round amounts, weekend card use, charges far bigger than normal for that vendor. Every row is parsed and tied to a control total first.</span></div>
 <div class="card"><b>2. Two honest arguments</b><br><span class="muted">One reviewer makes the strongest case the item needs follow-up. Another makes the strongest innocent case. Neither prompt carries a point of view about the company.</span></div>
 <div class="card"><b>3. Neutral judgment</b><br><span class="muted">A judge told that false alarms and missed problems both cost something picks one: escalate (facts point to money at risk), routine (file the paperwork), or fine. It names the one document that would settle it.</span></div>
 </div>
